@@ -317,3 +317,412 @@ button:focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* 1. IMPROVED HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background-color: var(--color-background);
+  border-bottom: 1px solid rgba(37, 40, 32, 0.1);
+
+  padding-block: 1.15rem;
+}
+
+/* Keep the brand, menu and navigation aligned. */
+.site-header .container {
+  position: relative;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 2rem;
+}
+
+/* 2. NAVIGATION LINKS */
+
+.site-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  flex-wrap: nowrap;
+  gap: 1.6rem;
+
+  width: auto;
+}
+
+.site-nav a {
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+/* Colour change when hovering over a link. */
+.site-nav a:hover {
+  color: var(--color-accent);
+}
+
+/* Special navigation button. */
+.site-nav .nav-cta {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding: 0.75rem 1.1rem;
+  border-radius: 4px;
+
+  transition: background-color 0.2s ease;
+}
+
+.site-nav .nav-cta:hover {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* 3. HAMBURGER MENU BUTTON */
+
+/* Hidden on larger screens. */
+.menu-toggle {
+  display: none;
+
+  background: none;
+  border: none;
+  padding: 0;
+
+  width: 42px;
+  height: 42px;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 5px;
+  cursor: pointer;
+}
+
+/* The three lines of the hamburger icon. */
+.menu-toggle__line {
+  width: 25px;
+  height: 2px;
+
+  background-color: var(--color-primary);
+
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Turn the hamburger into an X when the menu opens. */
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* 4. HERO SECTION */
+
+.hero {
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  min-height: 650px;
+  padding-block: 6rem;
+  
+  display: flex;
+  align-items: center;
+}
+
+/* Creates the two-column desktop layout. */
+.hero__grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  gap: 4rem;
+}
+
+/* Left side content. */
+.hero__content {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* Small text above the main heading. */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  color: var(--color-accent);
+
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  margin-bottom: 1.4rem;
+}
+
+/* Small decorative circle. */
+.hero__eyebrow-dot {
+  width: 8px;
+  height: 8px;
+
+  background-color: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* Main homepage heading. */
+.hero h1 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+
+  font-weight: normal;
+  line-height: 1.08;
+
+  max-width: 550px;
+}
+
+/* Highlight a specific word in the heading. */
+.hero h1 span {
+  color: var(--color-accent);
+}
+
+/* Supporting homepage description. */
+.hero__description {
+  color: var(--color-muted);
+
+  max-width: 450px;
+  margin-top: 1.5rem;
+
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* 5. HERO BUTTONS */
+
+.hero__actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  align-items: center;
+  gap: 0.9rem;
+
+  margin-top: 2rem;
+}
+
+.hero .button {
+  min-height: 48px;
+  gap: 0.7rem;
+
+  padding: 0.85rem 1.15rem;
+  font-size: 0.88rem;
+}
+
+/* Primary button hover. */
+.hero .button--primary:hover {
+  background-color: var(--color-primary);
+}
+
+/* Secondary button appearance. */
+.hero .button--secondary {
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.hero .button--secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* 6. SUPPORTING NOTE */
+
+.hero__note {
+  color: var(--color-muted);
+
+  font-size: 0.78rem;
+  margin-top: 2rem;
+}
+
+.hero__note span {
+  color: var(--color-accent);
+  padding-inline: 0.25rem;
+}
+
+/* 7. HERO PHOTOGRAPH */
+
+.hero__visual {
+  position: relative;
+  width: 100%;
+  height: 500px;
+}
+
+/* Give the image a polished appearance. */
+.hero__image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 8px 100px 8px 8px;
+}
+
+/* Label displayed over the image. */
+.hero__image-label {
+  position: absolute;
+
+  left: -1.5rem;
+  bottom: 2rem;
+
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding: 1.2rem 1.5rem;
+  border-radius: 5px;
+}
+
+/* Small uppercase brand label. */
+.hero__image-label span {
+  color: var(--color-secondary);
+
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  font-weight: bold;
+}
+
+.hero__image-label p {
+  margin-top: 0.25rem;
+  font-family: var(--font-heading);
+}
+
+/* ========================================
+   8. TABLET AND MOBILE NAVIGATION
+   ======================================== */
+
+@media (max-width: 760px) {
+
+  /* Keep brand and hamburger button on the same row. */
+  .site-header .container {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* Display the hamburger button. */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Hide navigation by default on smaller screens. */
+  .site-nav {
+    display: none;
+
+    position: absolute;
+    top: calc(100% + 1.15rem);
+
+    left: 0;
+    right: 0;
+
+    z-index: 1001;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    width: 100%;
+
+    background-color: var(--color-background);
+    border: 1px solid rgba(37, 40, 32, 0.12);
+
+    border-radius: 8px;
+    padding: 0.6rem;
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Display the menu when JavaScript adds this class. */
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  /* Make individual links easier to tap. */
+  .site-nav a {
+    padding: 0.85rem 0.75rem;
+  }
+
+  .site-nav .nav-cta {
+    text-align: center;
+    margin-top: 0.4rem;
+  }
+
+  /* Change the hero into one column. */
+  .hero {
+    min-height: auto;
+    padding-block: 4.5rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Allow content to use the full available width. */
+  .hero__content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 9vw, 4rem);
+  }
+
+  /* Reduce image height on smaller screens. */
+  .hero__visual {
+    height: 380px;
+  }
+
+  /* Keep the image label inside the image area. */
+  .hero__image-label {
+    left: 1rem;
+    bottom: 1rem;
+  }
+}
+
+/* 9. SMALL MOBILE SCREENS */
+
+@media (max-width: 420px) {
+
+  .hero {
+    padding-block: 3.5rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .button {
+    width: 100%;
+  }
+
+  .hero__visual {
+    height: 300px;
+  }
+
+  .hero__image {
+    border-top-right-radius: 65px;
+  }
+
+}

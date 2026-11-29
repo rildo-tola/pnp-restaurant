@@ -28,63 +28,124 @@
   <script src="js/main.js" defer></script>
 </head>
 
-<body>
+<body> 
+<!-- HEADER: Contains the restaurant brand and navigation. -->
+<header class="site-header">
+  <div class="container">
 
-  <!-- HEADER: Contains the restaurant brand and navigation. -->
-  <header class="site-header">
-    <div class="container">
+    <!-- Restaurant logo/brand. -->
+    <a class="brand" href="#home" aria-label="Palm and Pepper home">
+      Palm <span>&amp;</span> Pepper
+    </a>
 
-      <!-- Restaurant brand/logo. Clicking it returns to the homepage. -->
-      <a class="brand" href="#home" aria-label="Palm and Pepper home">
-        Palm <span>&</span> Pepper
+    <!-- Mobile navigation button. -->
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-controls="siteNav"
+      aria-expanded="false"
+    >
+      <!-- Three lines that form the hamburger icon. -->
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+
+    <!-- Main navigation links. -->
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+
+      <a href="#home">Home</a>
+      <a href="#about">Our Experience</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Visit Us</a>
+
+      <!-- A more prominent navigation action. -->
+      <a href="#menu" class="nav-cta">
+        Explore Menu
       </a>
 
-      <!-- Main navigation links. -->
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#menu">Menu</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
-      </nav>
+    </nav>
 
-    </div>
-  </header>
+  </div>
+</header>
 
 
   <!-- MAIN: Contains the main content of the website. -->
   <main>
 
-    <!-- HOME SECTION -->
-    <section class="hero" id="home">
-      <div class="container hero__content">
+   
+<!-- HOME SECTION: Main introduction to the restaurant. -->
+<section class="hero" id="home">
 
-        <p class="hero__eyebrow">
-          Modern Nigerian dining
-        </p>
+  <div class="container hero__grid">
 
-        <h1>
-          Good food. Good people. Great memories.
-        </h1>
+    <!-- LEFT SIDE: Main introduction and buttons. -->
+    <div class="hero__content">
 
-        <p class="hero__description">
-          Freshly prepared Nigerian favourites, thoughtful sides,
-          and a warm table waiting for you.
-        </p>
+      <p class="hero__eyebrow">
+        <span class="hero__eyebrow-dot"></span>
+        Modern Nigerian dining
+      </p>
 
-        <!-- Visitors can use these links to explore the website. -->
-        <div class="hero__actions">
-          <a class="button button--primary" href="#menu">
-            Explore Our Menu
-          </a>
+      <h1>
+        That Naija <span>taste!</span>
+      </h1>
 
-          <a class="button button--secondary" href="#contact">
-            Find Us
-          </a>
-        </div>
+      <p class="hero__description">
+        Experience familiar Nigerian flavours,
+        freshly prepared meals and a warm atmosphere
+        made for sharing good moments.
+      </p>
+
+      <!-- Main action buttons. -->
+      <div class="hero__actions">
+
+        <a href="#menu" class="button button--primary">
+          Explore Our Menu
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="#about" class="button button--secondary">
+          Discover Our Story
+        </a>
 
       </div>
-    </section>
+
+      <!-- Small supporting message. -->
+      <p class="hero__note">
+        Fresh flavours <span>•</span>
+        Beautifully prepared <span>•</span>
+        Made to share
+      </p>
+
+    </div>
+
+    <!-- RIGHT SIDE: Restaurant food photograph. -->
+    <div class="hero__visual">
+
+      <img
+        src="images/hero-food.jpg"
+        alt="A freshly prepared Nigerian meal served with grilled chicken and plantain"
+        class="hero__image"
+        fetchpriority="high"
+      >
+
+      <!-- Decorative label placed over the photograph. -->
+      <div class="hero__image-label">
+
+        <span>PALM &amp; PEPPER</span>
+        <p>Good food, great memories.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
 
     <!-- ABOUT SECTION -->
