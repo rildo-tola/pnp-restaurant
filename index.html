@@ -148,42 +148,362 @@
 </section>
 
 
-    <!-- ABOUT SECTION -->
-    <section class="section" id="about">
-      <div class="container">
+    
+<!-- ABOUT SECTION: Introduces the restaurant and its story. -->
+<section class="section about-section" id="about">
 
-        <div class="section-heading">
-          <p class="section-eyebrow">Our Story</p>
+  <div class="container about-grid">
 
-          <h2>A fresh take on familiar flavours</h2>
+    <!-- LEFT SIDE: Restaurant photograph. -->
+    <div class="about-image-wrap">
 
-          <p>
-            At Palm & Pepper, we celebrate the flavours, warmth
-            and creativity of Nigerian food.
-          </p>
+      <img
+        src="images/restaurant.jpg"
+        alt="Warm and welcoming restaurant dining interior"
+        class="about-image"
+        loading="lazy"
+      >
+
+      <!-- Small label displayed over the image. -->
+      <div class="about-image-note">
+        <span>PALM &amp; PEPPER</span>
+        <p>Made for good moments.</p>
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE: Restaurant story. -->
+    <div class="about-content">
+
+      <p class="section-eyebrow">A little about us</p>
+
+      <h2>
+        Familiar flavours, a fresh experience.
+      </h2>
+
+      <p>
+        At Palm &amp; Pepper, we believe that good food
+        brings people together. Our restaurant celebrates
+        the rich flavours and traditions of Nigerian cuisine
+        while creating a welcoming space for everyone.
+      </p>
+
+      <p>
+        From smoky jollof rice to freshly prepared local
+        favourites, every dish is inspired by the meals
+        we know and love.
+      </p>
+
+
+      <!-- Three small highlights. -->
+      <div class="about-highlights">
+
+        <div class="about-highlight">
+          <strong>Fresh</strong>
+          <span>Ingredients</span>
+        </div>
+
+        <div class="about-highlight">
+          <strong>Local</strong>
+          <span>Flavours</span>
+        </div>
+
+        <div class="about-highlight">
+          <strong>Warm</strong>
+          <span>Hospitality</span>
         </div>
 
       </div>
-    </section>
 
 
-    <!-- MENU SECTION -->
-    <section class="section" id="menu">
-      <div class="container">
+      <!-- Link visitors to the menu. -->
+      <a href="#menu" class="button button--primary">
+        Discover Our Menu
+        <span aria-hidden="true">&rarr;</span>
+      </a>
 
-        <div class="section-heading">
-          <p class="section-eyebrow">Our Menu</p>
+    </div>
 
-          <h2>Made fresh, served with heart</h2>
+  </div>
+
+</section>
+
+
+
+    
+<!-- MENU SECTION: Displays the restaurant's food and drinks. -->
+<section class="section menu-section" id="menu">
+
+  <div class="container">
+
+    <!-- Menu introduction. -->
+    <div class="section-heading menu-heading">
+
+      <p class="section-eyebrow">Something delicious</p>
+
+      <h2>Made fresh, served with heart.</h2>
+
+      <p>
+        Discover some of our favourite dishes,
+        prepared with fresh ingredients and plenty of flavour.
+      </p>
+
+    </div>
+
+
+    <!-- MENU FILTER BUTTONS -->
+
+    <div
+      class="menu-filters"
+      role="group"
+      aria-label="Filter menu items by category"
+    >
+
+      <button
+        class="menu-filter is-active"
+        type="button"
+        data-filter="all"
+        aria-pressed="true"
+      >
+        All
+      </button>
+
+      <button
+        class="menu-filter"
+        type="button"
+        data-filter="main"
+        aria-pressed="false"
+      >
+        Main Meals
+      </button>
+
+      <button
+        class="menu-filter"
+        type="button"
+        data-filter="small-chops"
+        aria-pressed="false"
+      >
+        Small Chops
+      </button>
+
+      <button
+        class="menu-filter"
+        type="button"
+        data-filter="drinks"
+        aria-pressed="false"
+      >
+        Drinks
+      </button>
+
+    </div>
+
+
+    <!-- FOOD MENU CARDS -->
+
+    <div class="menu-grid" id="menuGrid">
+
+
+      <!-- MENU ITEM 1 -->
+      <article class="menu-card" data-category="main">
+
+        <img
+          src="images/jollof-rice.jpg"
+          alt="Jollof rice served with grilled chicken"
+          class="menu-card__image"
+          loading="lazy"
+        >
+
+        <div class="menu-card__content">
+
+          <div class="menu-card__top">
+
+            <h3>Smoky Jollof &amp; Grilled Chicken</h3>
+
+            <span class="menu-card__price">₦8,500</span>
+
+          </div>
 
           <p>
-            Discover delicious dishes inspired by the flavours
-            we know and love.
+            Smoky party-style jollof rice served with
+            tender grilled chicken and fresh vegetables.
           </p>
+
+          <span class="menu-card__tag">Main Meal</span>
+
         </div>
 
-      </div>
-    </section>
+      </article>
+
+
+      <!-- MENU ITEM 2 -->
+      <article class="menu-card" data-category="main">
+
+        <img
+          src="images/ofada.jpg"
+          alt="Ofada rice served with traditional pepper sauce"
+          class="menu-card__image"
+          loading="lazy"
+        >
+
+        <div class="menu-card__content">
+
+          <div class="menu-card__top">
+
+            <h3>Ofada Rice &amp; Ayamase</h3>
+
+            <span class="menu-card__price">₦9,500</span>
+
+          </div>
+
+          <p>
+            Local ofada rice paired with rich,
+            traditional green pepper sauce.
+          </p>
+
+          <span class="menu-card__tag">Main Meal</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- MENU ITEM 3 -->
+      <article class="menu-card" data-category="main">
+
+        <img
+          src="images/efo-riro.jpg"
+          alt="Traditional efo riro served with swallow"
+          class="menu-card__image"
+          loading="lazy"
+        >
+
+        <div class="menu-card__content">
+
+          <div class="menu-card__top">
+
+            <h3>Efo Riro &amp; Swallow</h3>
+
+            <span class="menu-card__price">₦7,500</span>
+
+          </div>
+
+          <p>
+            Rich vegetable soup prepared with
+            traditional ingredients and your choice of swallow.
+          </p>
+
+          <span class="menu-card__tag">Main Meal</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- MENU ITEM 4 -->
+      <article class="menu-card" data-category="small-chops">
+
+        <img
+          src="images/suya-platter.jpg"
+          alt="Spicy grilled beef suya served on a platter"
+          class="menu-card__image"
+          loading="lazy"
+        >
+
+        <div class="menu-card__content">
+
+          <div class="menu-card__top">
+
+            <h3>Beef Suya Platter</h3>
+
+            <span class="menu-card__price">₦10,500</span>
+
+          </div>
+
+          <p>
+            Spicy grilled beef served with fresh onions,
+            tomatoes and our signature spice blend.
+          </p>
+
+          <span class="menu-card__tag">Small Chops</span>
+
+        </div>
+
+      </article>
+
+
+      <!-- MENU ITEM 5 -->
+      <article class="menu-card" data-category="drinks">
+
+        <img
+          src="images/zobo.jpg"
+          alt="A chilled glass of zobo drink"
+          class="menu-card__image"
+          loading="lazy"
+        >
+
+        <div class="menu-card__content">
+
+          <div class="menu-card__top">
+
+            <h3>Fresh Zobo</h3>
+
+            <span class="menu-card__price">₦2,000</span>
+
+          </div>
+
+          <p>
+            A refreshing chilled hibiscus drink
+            with a delicious blend of natural flavours.
+          </p>
+
+          <span class="menu-card__tag">Drinks</span>
+
+        </div>
+
+      </article>
+
+          <article class="menu-card" data-category="main">
+
+        <img
+          src="images/jollof-spaghetti.jpg"
+          alt="Jollof spaghetti with grilled chicken"
+          class="menu-card__image"
+          loading="lazy"
+        >
+
+        <div class="menu-card__content">
+
+          <div class="menu-card__top">
+
+            <h3>Jollof Spaghetti</h3>
+
+            <span class="menu-card__price">₦7,500</span>
+
+          </div>
+
+          <p>
+            A delicious twist on the classic jollof rice, served with spaghetti and grilled chicken.
+          </p>
+
+          <span class="menu-card__tag">Main Meal</span>
+
+        </div>
+
+      </article>
+
+    </div>
+
+
+    <!-- Announces how many items are currently displayed. -->
+    <p class="menu-status" id="menuStatus" aria-live="polite">
+      Showing all 5 menu items.
+    </p>
+
+  </div>
+
+</section>
+
 
 
     <!-- GALLERY SECTION -->

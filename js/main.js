@@ -1,65 +1,73 @@
 
-// 1. SELECT THE HTML ELEMENTS
+// ========================================
+// PALM & PEPPER
+// DAY 37: NAVIGATION AND MENU FILTERS
+// ========================================
 
-// Find the hamburger button using its ID.
+
+// ========================================
+// 1. MOBILE NAVIGATION
+// ========================================
+
+// Find the hamburger button in the HTML.
 const menuToggle = document.querySelector("#menuToggle");
 
-// Find the navigation menu using its ID.
+// Find the mobile navigation menu.
 const siteNav = document.querySelector("#siteNav");
 
-// 2. CHECK THAT BOTH ELEMENTS EXIST
 
+// Only run the navigation code if both elements exist.
 if (menuToggle && siteNav) {
 
-  // This function closes the mobile navigation.
+  // Function used to close the mobile menu.
   function closeMenu() {
 
-    // Update the button's expanded state.
+    // Tell the browser and assistive technology
+    // that the menu is now closed.
     menuToggle.setAttribute("aria-expanded", "false");
 
-    // Update its accessible label.
+    // Update the accessible button description.
     menuToggle.setAttribute("aria-label", "Open navigation menu");
 
-    // Remove the class that displays the menu.
+    // Remove the class that makes the menu visible.
     siteNav.classList.remove("is-open");
   }
 
-  // 3. TOGGLE THE MENU WHEN THE BUTTON IS CLICKED
 
+  // Listen for clicks on the hamburger button.
   menuToggle.addEventListener("click", () => {
 
-    // Check whether the menu is currently open.
+    // Find out whether the menu is currently open.
     const isOpen =
       menuToggle.getAttribute("aria-expanded") === "true";
 
-    // Change the state to its opposite.
+    // Change the expanded state to the opposite value.
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
 
-    // Update the accessible button label.
+    // Update the button's accessible label.
     menuToggle.setAttribute(
       "aria-label",
       !isOpen ? "Close navigation menu" : "Open navigation menu"
     );
 
-    // Add or remove the class that controls visibility.
+    // Show or hide the navigation menu.
     siteNav.classList.toggle("is-open", !isOpen);
 
   });
 
-  // 4. CLOSE THE MENU AFTER A NAVIGATION LINK IS CLICKED
 
-  // Select every link inside the navigation menu.
+  // Select all links inside the navigation.
   const navLinks = siteNav.querySelectorAll("a");
 
+  // Close the menu when a navigation link is selected.
   navLinks.forEach((link) => {
 
-    // Close the menu when a visitor selects a link.
     link.addEventListener("click", closeMenu);
 
   });
 
-  // 5. CLOSE THE MENU WHEN ESCAPE IS PRESSED
 
+  // Close the menu when Escape is pressed.
   document.addEventListener("keydown", (event) => {
 
     if (event.key === "Escape") {
@@ -68,8 +76,8 @@ if (menuToggle && siteNav) {
 
   });
 
-  // 6. CLOSE THE MOBILE MENU WHEN RETURNING TO DESKTOP
 
+  // Close the mobile menu when resizing to desktop.
   window.addEventListener("resize", () => {
 
     if (window.innerWidth > 760) {
@@ -80,5 +88,96 @@ if (menuToggle && siteNav) {
 
 }
 
-// Confirm the script is connected successfully.
-console.log("Palm & Pepper navigation is ready!");
+
+// ========================================
+// 2. MENU CATEGORY FILTERS
+// ========================================
+
+// Select all menu filter buttons.
+const menuFilterButtons =
+  document.querySelectorAll(".menu-filter");
+
+// Select all food cards.
+const menuCards =
+  document.querySelectorAll(".menu-card");
+
+// Select the text that reports the number of visible items.
+const menuStatus =
+  document.querySelector("#menuStatus");
+
+
+// Only set up filtering if buttons and cards exist.
+if (menuFilterButtons.length > 0 && menuCards.length > 0) {
+
+  // Give every filter button a click event.
+  menuFilterButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      // Read the category from the clicked button.
+      const selectedFilter = button.dataset.filter;
+
+      // Keep track of how many cards are displayed.
+      let visibleCount = 0;
+
+
+      // Update which filter button looks selected.
+      menuFilterButtons.forEach((filterButton) => {
+
+        const isSelected = filterButton === button;
+
+        // Apply or remove the active styling.
+        filterButton.classList.toggle("is-active", isSelected);
+
+        // Communicate the selected state accessibly.
+        filterButton.setAttribute(
+          "aria-pressed",
+          String(isSelected)
+        );
+
+      });
+
+
+      // Check every menu card.
+      menuCards.forEach((card) => {
+
+        // Read the category assigned to this card.
+        const category = card.dataset.category;
+
+        // Show all cards when "all" is selected.
+        // Otherwise, show only matching categories.
+        const shouldShow =
+          selectedFilter === "all" ||
+          category === selectedFilter;
+
+        // The hidden property controls whether the card displays.
+        card.hidden = !shouldShow;
+
+        // Count only visible cards.
+        if (shouldShow) {
+          visibleCount++;
+        }
+
+      });
+
+
+      // Update the number of items currently displayed.
+      if (menuStatus) {
+
+        menuStatus.textContent =
+          `Showing ${visibleCount} menu item${visibleCount === 1 ? "" : "s"}.`;
+
+      }
+
+    });
+
+  });
+
+}
+
+
+// ========================================
+// 3. CONFIRM THE JAVASCRIPT IS CONNECTED
+// ========================================
+
+console.log("Palm & Pepper website is running successfully!");
