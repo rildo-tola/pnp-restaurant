@@ -1114,3 +1114,602 @@ button:focus-visible {
   }
 
 }
+
+/* ========================================
+   FOOD GALLERY
+   ======================================== */
+
+
+/* Gallery section background. */
+.gallery-section {
+  background-color: #FFFFFF;
+}
+
+/* Centre the gallery introduction. */
+.gallery-heading {
+  max-width: 650px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.gallery-heading > p:last-child {
+  margin-inline: auto;
+}
+
+
+/* Create a three-column gallery. */
+.gallery-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  grid-auto-rows: 220px;
+  gap: 1rem;
+
+  margin-top: 3rem;
+}
+
+
+/* Individual gallery image containers. */
+.gallery-item {
+  position: relative;
+
+  overflow: hidden;
+  border-radius: 7px;
+
+  min-width: 0;
+}
+
+
+/* Gallery images. */
+.gallery-item img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.4s ease;
+}
+
+
+/* Dark gradient makes captions easier to read. */
+.gallery-item::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.75),
+    transparent 65%
+  );
+}
+
+
+/* Caption positioned over the image. */
+.gallery-item figcaption {
+  position: absolute;
+
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1.2rem;
+
+  z-index: 1;
+  color: #FFFFFF;
+}
+
+
+/* Small caption label. */
+.gallery-item figcaption span {
+  color: var(--color-secondary);
+
+  font-size: 0.65rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+
+
+/* Gallery item title. */
+.gallery-item figcaption h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: normal;
+
+  margin-top: 0.25rem;
+}
+
+
+/* Slight zoom when hovering over photographs. */
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+
+/* Keyboard users should also receive a visible focus state
+   if we later make gallery items interactive. */
+.gallery-item:focus-within {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+
+/* Tablet gallery. */
+@media (max-width: 900px) {
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 210px;
+  }
+
+}
+
+
+/* Mobile gallery. */
+@media (max-width: 520px) {
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
+    gap: 0.8rem;
+  }
+
+  .gallery-item figcaption h3 {
+    font-size: 1.15rem;
+  }
+
+}
+
+
+/* ========================================
+   DAY 38: VISIT US AND CONTACT
+   ======================================== */
+
+
+/* Contact section background. */
+.visit-section {
+  background-color: var(--color-background);
+}
+
+
+/* Two-column contact layout. */
+.visit-grid {
+  display: grid;
+
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+
+  gap: 4rem;
+}
+
+
+/* Left-side content. */
+.visit-content {
+  max-width: 560px;
+}
+
+
+/* Main contact heading. */
+.visit-content h2 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: normal;
+  line-height: 1.2;
+
+  margin-bottom: 1rem;
+}
+
+
+/* Supporting contact text. */
+.visit-description {
+  color: var(--color-muted);
+
+  font-size: 0.95rem;
+  line-height: 1.8;
+
+  margin-bottom: 2rem;
+}
+
+
+/* Individual contact information rows. */
+.visit-detail {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  margin-bottom: 1.7rem;
+}
+
+
+/* Numbered contact icons. */
+.visit-detail__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  background-color: rgba(23, 61, 53, 0.09);
+  color: var(--color-primary);
+
+  border-radius: 50%;
+
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+
+/* Contact detail headings. */
+.visit-detail h3 {
+  color: var(--color-primary);
+
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+
+  margin-bottom: 0.25rem;
+}
+
+
+/* Contact detail main information. */
+.visit-detail p {
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+
+/* Small clarification text. */
+.visit-detail small {
+  display: block;
+
+  color: var(--color-muted);
+  font-size: 0.75rem;
+
+  line-height: 1.6;
+  margin-top: 0.25rem;
+}
+
+
+/* Email text spacing. */
+.visit-email {
+  margin-top: 0.7rem;
+  font-weight: 600;
+}
+
+
+/* WhatsApp contact button. */
+.whatsapp-link {
+  margin-top: 0.5rem;
+}
+
+
+/* Visual treatment when the WhatsApp number is not configured. */
+.whatsapp-link[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+/* Note beneath the WhatsApp button. */
+.contact-note {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+
+  line-height: 1.6;
+  margin-top: 0.8rem;
+  max-width: 350px;
+}
+
+
+/* ========================================
+   OPENING HOURS CARD
+   ======================================== */
+
+.hours-card {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding: 2.5rem;
+  border-radius: 8px;
+}
+
+
+/* Small card heading. */
+.hours-card__eyebrow {
+  color: var(--color-secondary);
+
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+
+  margin-bottom: 0.8rem;
+}
+
+
+/* Main card title. */
+.hours-card h3 {
+  color: var(--color-white);
+
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: normal;
+
+  margin-bottom: 0.7rem;
+}
+
+
+/* Card description. */
+.hours-card__description {
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 0.85rem;
+  line-height: 1.7;
+
+  margin-bottom: 1.8rem;
+}
+
+
+/* Weekly opening hours. */
+.hours-list {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Individual opening-hours row. */
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 1rem;
+
+  padding-block: 1rem;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+  font-size: 0.8rem;
+}
+
+
+/* Day of the week. */
+.hours-row span {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* Opening time. */
+.hours-row strong {
+  color: var(--color-secondary);
+
+  text-align: right;
+  font-size: 0.78rem;
+}
+
+
+/* Sample-hours clarification. */
+.hours-note {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 0.72rem;
+  line-height: 1.6;
+
+  margin-top: 1.5rem;
+}
+
+
+/* Responsive contact layout. */
+@media (max-width: 900px) {
+
+  .visit-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .visit-content {
+    max-width: 100%;
+  }
+
+}
+
+
+/* Small-screen adjustments. */
+@media (max-width: 520px) {
+
+  .hours-card {
+    padding: 1.5rem;
+  }
+
+  .hours-row {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .hours-row strong {
+    text-align: left;
+  }
+
+  .whatsapp-link {
+    width: 100%;
+  }
+
+}
+
+
+/* ========================================
+    WEBSITE FOOTER
+   ======================================== */
+
+
+/* Main footer background. */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+
+  padding-top: 4rem;
+  text-align: left;
+}
+
+
+/* Three-column footer layout. */
+.footer-content {
+  display: grid;
+
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  gap: 3rem;
+
+  padding-bottom: 3rem;
+}
+
+
+/* Footer brand. */
+.footer-logo {
+  display: inline-block;
+
+  color: var(--color-white);
+
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: bold;
+
+  margin-bottom: 1rem;
+}
+
+.footer-logo span {
+  color: var(--color-secondary);
+}
+
+
+/* Footer brand description. */
+.footer-brand p {
+  color: rgba(255, 255, 255, 0.7);
+
+  max-width: 300px;
+
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+
+/* Footer column headings. */
+.footer-navigation h3,
+.footer-contact h3 {
+  color: var(--color-secondary);
+
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: normal;
+
+  margin-bottom: 1.1rem;
+}
+
+
+/* Navigation column. */
+.footer-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.footer-navigation a {
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 0.84rem;
+
+  transition: color 0.2s ease;
+}
+
+.footer-navigation a:hover {
+  color: var(--color-secondary);
+}
+
+
+/* Contact column. */
+.footer-contact p {
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 0.84rem;
+  line-height: 1.7;
+
+  margin-bottom: 0.65rem;
+}
+
+.footer-contact a {
+  display: inline-block;
+
+  color: var(--color-secondary);
+
+  font-size: 0.85rem;
+  font-weight: bold;
+
+  margin-top: 0.5rem;
+}
+
+
+/* Bottom copyright section. */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-block: 1.3rem;
+}
+
+.footer-bottom .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+
+/* Tablet adjustments. */
+@media (max-width: 800px) {
+
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+/* Mobile adjustments. */
+@media (max-width: 520px) {
+
+  .site-footer {
+    padding-top: 3rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    grid-column: auto;
+  }
+
+  .footer-bottom .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}

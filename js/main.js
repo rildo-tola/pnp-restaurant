@@ -181,3 +181,100 @@ if (menuFilterButtons.length > 0 && menuCards.length > 0) {
 // ========================================
 
 console.log("Palm & Pepper website is running successfully!");
+
+
+// ========================================
+// WHATSAPP CONTACT
+// ========================================
+
+// Enter the restaurant's approved WhatsApp number here.
+// Use international format with digits only.
+// Example format: 2348012345678
+//
+// Leave empty until a real, authorised contact number
+// is available. Do not invent or use a stranger's number.
+
+const restaurantWhatsAppNumber = "";
+
+
+// Select every WhatsApp link on the website.
+const whatsappLinks = document.querySelectorAll(
+  "[data-whatsapp-link]"
+);
+
+
+// Prepare the message visitors will send.
+const whatsappMessage = encodeURIComponent(
+  "Hello Palm & Pepper, I would like to make an enquiry."
+);
+
+
+// Check whether a valid phone number has been configured.
+const isValidWhatsAppNumber =
+  /^\d{10,15}$/.test(restaurantWhatsAppNumber);
+
+
+// Set up every WhatsApp button.
+whatsappLinks.forEach((link) => {
+
+  if (isValidWhatsAppNumber) {
+
+    // Build the WhatsApp link using the configured number.
+    link.href =
+      `https://wa.me/${restaurantWhatsAppNumber}?text=${whatsappMessage}`;
+
+    // Open WhatsApp in a new tab.
+    link.target = "_blank";
+
+    // Prevent the new tab from accessing the original page.
+    link.rel = "noopener noreferrer";
+
+    // Make the button available.
+    link.removeAttribute("aria-disabled");
+    link.removeAttribute("title");
+
+  } else {
+
+    // Keep the link inactive while the number is missing.
+    link.href = "#contact";
+
+    // Communicate that the link is not yet available.
+    link.setAttribute("aria-disabled", "true");
+
+    link.title =
+      "Add an approved WhatsApp number to activate this link.";
+
+    // Prevent visitors from following an unconfigured link.
+    link.addEventListener("click", (event) => {
+
+      event.preventDefault();
+
+      console.info(
+        "WhatsApp contact has not been configured yet."
+      );
+
+    });
+
+  }
+
+});
+
+
+// ========================================
+//  AUTOMATIC COPYRIGHT YEAR
+// ========================================
+
+// Find the element displaying the copyright year.
+const currentYearElement = document.querySelector("#currentYear");
+
+// Check that the element exists before updating it.
+if (currentYearElement) {
+
+  // Get the current year from the visitor's device.
+  const currentYear = new Date().getFullYear();
+
+  // Display the year inside the footer.
+  currentYearElement.textContent = currentYear;
+
+}
+
